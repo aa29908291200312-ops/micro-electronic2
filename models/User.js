@@ -5,24 +5,24 @@
 
 const mongoose=require("mongoose");
 const userSchema=new mongoose.Schema({
-    useName:{
-        type: stringify,
+    userName:{
+        type: String,
         required: true,
         trim: true
     },
     email:{
-        type: string,
+        type: String,
         required: true,
         unique: true,            // حاجه متتكررش
     },
 
 password:{
-    type: string,
+    type: String,
     required:true,
     minLength: 6,
 },
 role:{
-    type: string,
+    type: String,
     enum:["admin","user"],            //علشان هشتغل علي نوعين من الاشخاص
     default:"user",
 },
@@ -31,5 +31,5 @@ role:{
 
 },{timestamps: true});
 
-const User=mongoose.model("user",userSchema);
-model.exports="User";
+const User=mongoose.model("User",userSchema);
+module.exports=User;
